@@ -1,0 +1,44 @@
+<section class="hero">
+  <div class="copy">
+    <p class="kicker"><i class="pi pi-map-marker"></i> {{ config.address }}</p>
+    <h1>{{ config.tagline }}</h1>
+    <p>Delivery in about {{ config.deliveryMinutes }} min · Pickup in {{ config.pickupMinutes }} min</p>
+    <a pButton routerLink="/menu" label="Order now" icon="pi pi-arrow-right" iconPos="right" class="p-button-rounded cta"></a>
+  </div>
+  <img src="assets/food/steam-momo.svg" alt="A plate of steamed momo" width="400" height="300" />
+</section>
+
+<form class="search" role="search" (ngSubmit)="search(box.value)">
+  <i class="pi pi-search"></i>
+  <input #box type="search" name="q" placeholder="Search momo, pizza, biryani…" aria-label="Search the menu" enterkeyhint="search" />
+</form>
+
+<p class="offer"><i class="pi pi-truck"></i> Free delivery on orders over {{ config.freeDeliveryAbove | money }}</p>
+
+<ng-container *ngIf="vm$ | async as vm; else loading">
+  <div class="section-head"><h2>Categories</h2><a routerLink="/menu">See all</a></div>
+  <div class="categories">
+    <a *ngFor="let c of vm.categories" routerLink="/menu" [queryParams]="{ category: c.id }">
+      <img [src]="c.image" alt="" width="400" height="300" />
+      <span>{{ c.name }}</span>
+    </a>
+  </div>
+
+  <div class="section-head"><h2>Popular right now</h2></div>
+  <div class="popular">
+    <app-food-card *ngFor="let item of vm.popular" [item]="item" layout="tile" (view)="sheet.open($event.id)" (add)="add($event)"></app-food-card>
+  </div>
+</ng-container>
+
+<ng-template #loading>
+  <div class="popular" aria-label="Loading menu">
+    <p-skeleton *ngFor="let n of [1, 2, 3, 4]" height="190px" borderRadius="16px"></p-skeleton>
+  </div>
+</ng-template>
+
+<section class="about">
+  <h2>{{ config.name }}</h2>
+  <p><i class="pi pi-clock"></i> {{ config.hours }}</p>
+  <p><i class="pi pi-map-marker"></i> {{ config.address }}</p>
+  <p><i class="pi pi-phone"></i> <a [href]="'tel:' + config.phone">{{ config.phone }}</a></p>
+</section>

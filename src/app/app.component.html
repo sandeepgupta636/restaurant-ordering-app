@@ -1,0 +1,39 @@
+<ng-container *ngIf="vm$ | async as vm">
+  <header class="top">
+    <a routerLink="/" class="brand"><img src="assets/icons/icon-72x72.png" alt="" width="32" height="32" />{{ config.name }}</a>
+    <nav class="desktop" aria-label="Main">
+      <a routerLink="/" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/menu" routerLinkActive="on">Menu</a>
+      <a routerLink="/orders" routerLinkActive="on">Orders</a>
+    </nav>
+    <a routerLink="/cart" class="cart" [attr.aria-label]="'Cart, ' + vm.count + ' items'">
+      <i class="pi pi-shopping-cart"></i><b *ngIf="vm.count">{{ vm.count }}</b>
+    </a>
+  </header>
+
+  <p class="banner offline" *ngIf="pwa.offline$ | async" role="status">You're offline. You can still browse; orders are saved on this device.</p>
+  <div class="banner" *ngIf="pwa.updateReady$ | async" role="status">
+    <span>A new version is available.</span><button type="button" (click)="pwa.reload()">Update</button>
+  </div>
+  <div class="banner install" *ngIf="pwa.canInstall$ | async">
+    <span>Install the app for faster ordering</span>
+    <button type="button" (click)="pwa.install()">Install</button>
+    <button type="button" class="x" (click)="pwa.dismissInstall()" aria-label="Dismiss"><i class="pi pi-times"></i></button>
+  </div>
+
+  <main [class.with-bar]="vm.showCartBar"><router-outlet></router-outlet></main>
+
+  <a class="cart-bar" routerLink="/cart" *ngIf="vm.showCartBar">
+    <span>{{ vm.count }} {{ vm.count === 1 ? 'item' : 'items' }} · {{ vm.subtotal | money }}</span>
+    <span>View cart <i class="pi pi-arrow-right"></i></span>
+  </a>
+
+  <nav class="tabs" aria-label="Main">
+    <a routerLink="/" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }"><i class="pi pi-home"></i>Home</a>
+    <a routerLink="/menu" routerLinkActive="on"><i class="pi pi-th-large"></i>Menu</a>
+    <a routerLink="/cart" routerLinkActive="on"><i class="pi pi-shopping-cart"></i>Cart<b *ngIf="vm.count">{{ vm.count }}</b></a>
+    <a routerLink="/orders" routerLinkActive="on"><i class="pi pi-history"></i>Orders</a>
+  </nav>
+</ng-container>
+
+<app-item-sheet></app-item-sheet>

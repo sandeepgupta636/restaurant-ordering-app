@@ -1,0 +1,43 @@
+<ng-container *ngIf="vm$ | async as vm">
+  <app-empty-state *ngIf="!vm.lines.length" title="Your cart is empty" text="Add a few dishes and they will show up here.">
+    <a pButton routerLink="/menu" label="Browse menu" class="p-button-rounded"></a>
+  </app-empty-state>
+
+  <div class="layout" *ngIf="vm.lines.length">
+    <div>
+      <div class="section-head">
+        <h1>Your cart</h1>
+        <button type="button" class="link" (click)="cart.clear()">Clear all</button>
+      </div>
+
+      <ul>
+        <li class="panel" *ngFor="let line of vm.lines; trackBy: trackByKey">
+          <img [src]="line.image" alt="" width="400" height="300" />
+          <div class="info">
+            <h2>{{ line.name }}</h2>
+            <p *ngIf="line.options.length">{{ line.options.join(', ') }}</p>
+            <p *ngIf="line.note">“{{ line.note }}”</p>
+            <div class="row">
+              <app-qty-stepper [value]="line.quantity" [label]="line.name" (valueChange)="cart.setQuantity(line.key, $event)"></app-qty-stepper>
+              <strong>{{ line.unitPrice * line.quantity | money }}</strong>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <a routerLink="/menu" class="link"><i class="pi pi-plus"></i> Add more items</a>
+    </div>
+
+    <aside class="panel summary">
+      <h2>Order summary</h2>
+      <div class="free">
+        <p *ngIf="vm.toFree; else unlocked">Add <strong>{{ vm.toFree | money }}</strong> more for free delivery</p>
+        <ng-template #unlocked><p><i class="pi pi-check-circle"></i> You've unlocked free delivery</p></ng-template>
+        <progress [value]="vm.totals.subtotal" [max]="freeAbove" aria-label="Progress to free delivery"></progress>
+      </div>
+      <app-price-summary [totals]="vm.totals"></app-price-summary>
+      <p class="hint">Choose pickup at checkout to skip the delivery fee.</p>
+      <a pButton routerLink="/checkout" label="Proceed to checkout" class="p-button-rounded block"></a>
+    </aside>
+  </div>
+</ng-container>

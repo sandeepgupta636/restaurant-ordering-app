@@ -1,0 +1,477 @@
+{
+  "categories": [
+    {
+      "id": "momo",
+      "name": "Momo",
+      "image": "assets/food/steam-momo.svg"
+    },
+    {
+      "id": "pizza",
+      "name": "Pizza",
+      "image": "assets/food/pepperoni.svg"
+    },
+    {
+      "id": "burgers",
+      "name": "Burgers",
+      "image": "assets/food/chicken-burger.svg"
+    },
+    {
+      "id": "mains",
+      "name": "Noodles & Rice",
+      "image": "assets/food/chowmein.svg"
+    },
+    {
+      "id": "starters",
+      "name": "Starters",
+      "image": "assets/food/fries.svg"
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "image": "assets/food/brownie.svg"
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "image": "assets/food/mango-lassi.svg"
+    }
+  ],
+  "items": [
+    {
+      "id": "steam-momo",
+      "categoryId": "momo",
+      "name": "Chicken Steam Momo",
+      "price": 220,
+      "description": "Ten hand-folded dumplings with minced chicken, served with tomato-sesame achar.",
+      "image": "assets/food/steam-momo.svg",
+      "veg": false,
+      "spicy": false,
+      "rating": 4.8,
+      "prepMinutes": 15,
+      "popular": true,
+      "sizes": [],
+      "addons": [
+        {
+          "id": "achar",
+          "name": "Extra achar",
+          "price": 30
+        },
+        {
+          "id": "soup",
+          "name": "Side soup",
+          "price": 60
+        }
+      ]
+    },
+    {
+      "id": "jhol-momo",
+      "categoryId": "momo",
+      "name": "Jhol Momo",
+      "price": 250,
+      "description": "Chicken momo in a warm, tangy sesame and tomato broth.",
+      "image": "assets/food/jhol-momo.svg",
+      "veg": false,
+      "spicy": true,
+      "rating": 4.7,
+      "prepMinutes": 18,
+      "popular": true,
+      "sizes": [],
+      "addons": [
+        {
+          "id": "achar",
+          "name": "Extra achar",
+          "price": 30
+        },
+        {
+          "id": "soup",
+          "name": "Side soup",
+          "price": 60
+        }
+      ]
+    },
+    {
+      "id": "fried-momo",
+      "categoryId": "momo",
+      "name": "Veg Fried Momo",
+      "price": 200,
+      "description": "Crisp golden dumplings filled with cabbage, carrot and paneer.",
+      "image": "assets/food/fried-momo.svg",
+      "veg": true,
+      "spicy": false,
+      "rating": 4.5,
+      "prepMinutes": 16,
+      "popular": false,
+      "sizes": [],
+      "addons": [
+        {
+          "id": "achar",
+          "name": "Extra achar",
+          "price": 30
+        },
+        {
+          "id": "soup",
+          "name": "Side soup",
+          "price": 60
+        }
+      ]
+    },
+    {
+      "id": "margherita",
+      "categoryId": "pizza",
+      "name": "Margherita",
+      "price": 420,
+      "description": "Tomato, mozzarella and fresh basil on a thin hand-stretched base.",
+      "image": "assets/food/margherita.svg",
+      "veg": true,
+      "spicy": false,
+      "rating": 4.6,
+      "prepMinutes": 20,
+      "popular": false,
+      "sizes": [
+        {
+          "id": "regular",
+          "name": "Regular",
+          "price": 0
+        },
+        {
+          "id": "large",
+          "name": "Large",
+          "price": 220
+        }
+      ],
+      "addons": [
+        {
+          "id": "cheese",
+          "name": "Extra cheese",
+          "price": 90
+        },
+        {
+          "id": "olives",
+          "name": "Olives",
+          "price": 60
+        },
+        {
+          "id": "jalapeno",
+          "name": "Jalapeños",
+          "price": 50
+        }
+      ]
+    },
+    {
+      "id": "pepperoni",
+      "categoryId": "pizza",
+      "name": "Chicken Pepperoni",
+      "price": 540,
+      "description": "Loaded with chicken pepperoni and a double layer of mozzarella.",
+      "image": "assets/food/pepperoni.svg",
+      "veg": false,
+      "spicy": false,
+      "rating": 4.8,
+      "prepMinutes": 22,
+      "popular": true,
+      "sizes": [
+        {
+          "id": "regular",
+          "name": "Regular",
+          "price": 0
+        },
+        {
+          "id": "large",
+          "name": "Large",
+          "price": 260
+        }
+      ],
+      "addons": [
+        {
+          "id": "cheese",
+          "name": "Extra cheese",
+          "price": 90
+        },
+        {
+          "id": "olives",
+          "name": "Olives",
+          "price": 60
+        },
+        {
+          "id": "jalapeno",
+          "name": "Jalapeños",
+          "price": 50
+        }
+      ]
+    },
+    {
+      "id": "veggie-pizza",
+      "categoryId": "pizza",
+      "name": "Garden Veggie",
+      "price": 480,
+      "description": "Capsicum, onion, olives and mushroom with herbed tomato sauce.",
+      "image": "assets/food/veggie-pizza.svg",
+      "veg": true,
+      "spicy": false,
+      "rating": 4.4,
+      "prepMinutes": 22,
+      "popular": false,
+      "sizes": [
+        {
+          "id": "regular",
+          "name": "Regular",
+          "price": 0
+        },
+        {
+          "id": "large",
+          "name": "Large",
+          "price": 230
+        }
+      ],
+      "addons": [
+        {
+          "id": "cheese",
+          "name": "Extra cheese",
+          "price": 90
+        },
+        {
+          "id": "olives",
+          "name": "Olives",
+          "price": 60
+        },
+        {
+          "id": "jalapeno",
+          "name": "Jalapeños",
+          "price": 50
+        }
+      ]
+    },
+    {
+      "id": "chicken-burger",
+      "categoryId": "burgers",
+      "name": "Crispy Chicken Burger",
+      "price": 350,
+      "description": "Crunchy chicken thigh, cheddar, lettuce and house mayo in a toasted bun.",
+      "image": "assets/food/chicken-burger.svg",
+      "veg": false,
+      "spicy": false,
+      "rating": 4.7,
+      "prepMinutes": 15,
+      "popular": true,
+      "sizes": [],
+      "addons": [
+        {
+          "id": "cheese",
+          "name": "Cheese slice",
+          "price": 50
+        },
+        {
+          "id": "egg",
+          "name": "Fried egg",
+          "price": 60
+        }
+      ]
+    },
+    {
+      "id": "veg-burger",
+      "categoryId": "burgers",
+      "name": "Veggie Crunch Burger",
+      "price": 290,
+      "description": "Spiced potato-pea patty with fresh salad and mint mayo.",
+      "image": "assets/food/veg-burger.svg",
+      "veg": true,
+      "spicy": false,
+      "rating": 4.3,
+      "prepMinutes": 14,
+      "popular": false,
+      "sizes": [],
+      "addons": [
+        {
+          "id": "cheese",
+          "name": "Cheese slice",
+          "price": 50
+        },
+        {
+          "id": "egg",
+          "name": "Fried egg",
+          "price": 60
+        }
+      ]
+    },
+    {
+      "id": "chowmein",
+      "categoryId": "mains",
+      "name": "Chicken Chowmein",
+      "price": 230,
+      "description": "Wok-tossed noodles with chicken and crunchy vegetables.",
+      "image": "assets/food/chowmein.svg",
+      "veg": false,
+      "spicy": true,
+      "rating": 4.5,
+      "prepMinutes": 14,
+      "popular": false,
+      "sizes": [],
+      "addons": []
+    },
+    {
+      "id": "thukpa",
+      "categoryId": "mains",
+      "name": "Himalayan Thukpa",
+      "price": 260,
+      "description": "Hearty noodle soup with chicken, greens and warming spices.",
+      "image": "assets/food/thukpa.svg",
+      "veg": false,
+      "spicy": false,
+      "rating": 4.6,
+      "prepMinutes": 18,
+      "popular": false,
+      "sizes": [],
+      "addons": []
+    },
+    {
+      "id": "biryani",
+      "categoryId": "mains",
+      "name": "Chicken Biryani",
+      "price": 390,
+      "description": "Fragrant basmati layered with spiced chicken, served with raita.",
+      "image": "assets/food/biryani.svg",
+      "veg": false,
+      "spicy": true,
+      "rating": 4.8,
+      "prepMinutes": 25,
+      "popular": true,
+      "sizes": [],
+      "addons": []
+    },
+    {
+      "id": "fried-rice",
+      "categoryId": "mains",
+      "name": "Veg Fried Rice",
+      "price": 220,
+      "description": "Smoky fried rice with seasonal vegetables and spring onion.",
+      "image": "assets/food/fried-rice.svg",
+      "veg": true,
+      "spicy": false,
+      "rating": 4.3,
+      "prepMinutes": 14,
+      "popular": false,
+      "sizes": [],
+      "addons": []
+    },
+    {
+      "id": "paneer-tikka",
+      "categoryId": "starters",
+      "name": "Paneer Tikka",
+      "price": 340,
+      "description": "Char-grilled paneer, peppers and onion in a yoghurt marinade.",
+      "image": "assets/food/paneer-tikka.svg",
+      "veg": true,
+      "spicy": true,
+      "rating": 4.6,
+      "prepMinutes": 20,
+      "popular": false,
+      "sizes": [],
+      "addons": []
+    },
+    {
+      "id": "wings",
+      "categoryId": "starters",
+      "name": "Smoky Chicken Wings",
+      "price": 380,
+      "description": "Six wings glazed in a sticky smoked chilli sauce.",
+      "image": "assets/food/wings.svg",
+      "veg": false,
+      "spicy": true,
+      "rating": 4.7,
+      "prepMinutes": 20,
+      "popular": false,
+      "sizes": [],
+      "addons": []
+    },
+    {
+      "id": "fries",
+      "categoryId": "starters",
+      "name": "Masala Fries",
+      "price": 180,
+      "description": "Crisp fries dusted with our house masala.",
+      "image": "assets/food/fries.svg",
+      "veg": true,
+      "spicy": false,
+      "rating": 4.4,
+      "prepMinutes": 10,
+      "popular": false,
+      "sizes": [],
+      "addons": []
+    },
+    {
+      "id": "brownie",
+      "categoryId": "desserts",
+      "name": "Brownie with Ice Cream",
+      "price": 260,
+      "description": "Warm chocolate brownie topped with vanilla ice cream.",
+      "image": "assets/food/brownie.svg",
+      "veg": true,
+      "spicy": false,
+      "rating": 4.8,
+      "prepMinutes": 8,
+      "popular": true,
+      "sizes": [],
+      "addons": []
+    },
+    {
+      "id": "gulab-jamun",
+      "categoryId": "desserts",
+      "name": "Gulab Jamun",
+      "price": 150,
+      "description": "Four soft milk dumplings soaked in cardamom syrup.",
+      "image": "assets/food/gulab-jamun.svg",
+      "veg": true,
+      "spicy": false,
+      "rating": 4.6,
+      "prepMinutes": 5,
+      "popular": false,
+      "sizes": [],
+      "addons": []
+    },
+    {
+      "id": "mango-lassi",
+      "categoryId": "drinks",
+      "name": "Mango Lassi",
+      "price": 170,
+      "description": "Thick yoghurt drink blended with ripe mango.",
+      "image": "assets/food/mango-lassi.svg",
+      "veg": true,
+      "spicy": false,
+      "rating": 4.7,
+      "prepMinutes": 5,
+      "popular": false,
+      "sizes": [],
+      "addons": []
+    },
+    {
+      "id": "lemon-soda",
+      "categoryId": "drinks",
+      "name": "Fresh Lemon Soda",
+      "price": 120,
+      "description": "Sweet, salted or mixed — tell us in the note.",
+      "image": "assets/food/lemon-soda.svg",
+      "veg": true,
+      "spicy": false,
+      "rating": 4.4,
+      "prepMinutes": 4,
+      "popular": false,
+      "sizes": [],
+      "addons": []
+    },
+    {
+      "id": "coffee",
+      "categoryId": "drinks",
+      "name": "Café Latte",
+      "price": 180,
+      "description": "Double shot of Himalayan arabica with steamed milk.",
+      "image": "assets/food/coffee.svg",
+      "veg": true,
+      "spicy": false,
+      "rating": 4.5,
+      "prepMinutes": 6,
+      "popular": false,
+      "sizes": [],
+      "addons": []
+    }
+  ]
+}

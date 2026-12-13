@@ -1,0 +1,32 @@
+<app-empty-state *ngIf="!order" icon="pi-question-circle" title="Order not found" text="It may have been placed on another device.">
+  <a pButton routerLink="/menu" label="Browse menu" class="p-button-rounded"></a>
+</app-empty-state>
+
+<div class="wrap" *ngIf="order">
+  <header>
+    <i class="pi pi-check"></i>
+    <h1>{{ justPlaced ? 'Order placed!' : 'Order details' }}</h1>
+    <p *ngIf="justPlaced">Thank you, {{ order.customer.name }}.</p>
+    <p>Order <strong>{{ order.id }}</strong> · {{ order.placedAt | date: 'd MMM, h:mm a' }}</p>
+  </header>
+
+  <div class="panel eta">
+    <span>{{ order.type === 'delivery' ? 'Estimated delivery' : 'Ready for pickup' }}</span>
+    <strong>about {{ order.etaMinutes }} minutes after ordering</strong>
+    <p *ngIf="order.type === 'delivery'">{{ order.customer.address }}<ng-container *ngIf="order.customer.landmark">, {{ order.customer.landmark }}</ng-container></p>
+    <p>{{ order.customer.phone }} · {{ order.payment === 'cash' ? 'Cash' : 'QR / card' }}</p>
+    <p *ngIf="order.instructions">“{{ order.instructions }}”</p>
+  </div>
+
+  <div class="panel">
+    <ul>
+      <li *ngFor="let line of order.lines">
+        <span>{{ line.quantity }} × {{ line.name }}<small *ngIf="line.options.length">{{ line.options.join(', ') }}</small></span>
+        <span>{{ line.unitPrice * line.quantity | money }}</span>
+      </li>
+    </ul>
+    <app-price-summary [totals]="order.totals" [type]="order.type"></app-price-summary>
+  </div>
+
+  <a pButton routerLink="/menu" label="Order something else" class="p-button-rounded block"></a>
+</div>
