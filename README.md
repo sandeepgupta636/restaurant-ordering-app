@@ -31,9 +31,17 @@ src/app/
   shared/     reusable components (food card, stepper, price summary, empty state), money pipe
   features/   lazy-loaded modules: home, menu, cart, checkout, orders
   layout/     item details sheet
-src/assets/   mock menu (data/menu.json), illustrations, icons
-tools/        script that generates the illustrations, icons and menu JSON
+src/assets/
+  data/       mock API responses, loaded through core services
+  food/       static dish illustrations referenced by the menu data
+  icons/      PWA install icons; UI glyphs use PrimeIcons
 ```
+
+These files are maintained as regular project assets; no asset-generation
+script is required. Angular CLI copies `src/assets` to the build output.
+`MenuService` loads `assets/data/menu.json`, so replacing the mock with an API
+only requires changing that service. Keep image paths in the JSON relative to
+the app base URL (for example, `assets/food/steam-momo.svg`).
 
 ## Design decisions
 - NgModules with lazy-loaded features, preloaded after first paint.
