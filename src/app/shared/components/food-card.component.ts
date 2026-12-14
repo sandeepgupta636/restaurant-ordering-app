@@ -13,8 +13,4 @@ export class FoodCardComponent {
   @Input() layout: 'row' | 'tile' = 'row';
   @Output() view = new EventEmitter<MenuItem>();
   @Output() add = new EventEmitter<MenuItem>();
-
-  get customisable(): boolean {
-    return this.item.sizes.length > 0 || this.item.addons.length > 0;
-  }
 }
