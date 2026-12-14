@@ -23,7 +23,7 @@ export class HomeComponent {
     private cart: CartService,
     private router: Router,
     public sheet: ItemSheetService,
-  ) {}
+  ) { }
 
   search(term: string): void {
     this.router.navigate(['/menu'], { queryParams: { q: term.trim() || null } });

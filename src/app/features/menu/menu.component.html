@@ -2,30 +2,43 @@
   <div class="toolbar">
     <div class="search" role="search">
       <i class="pi pi-search"></i>
-      <input type="search" [value]="vm.term" (input)="filter({ q: $any($event.target).value || null })"
-        placeholder="Search dishes…" aria-label="Search dishes" enterkeyhint="search" (keyup.enter)="$any($event.target).blur()" />
+
+      <input type="search" [value]="vm.term" (input)="onSearch($any($event.target).value)" placeholder="Search dishes…"
+        aria-label="Search dishes" enterkeyhint="search" (keyup.enter)="$any($event.target).blur()" />
+
     </div>
     <div class="chips" role="group" aria-label="Food categories">
+
       <button type="button" class="chip veg-chip" [class.on]="vm.vegOnly" [attr.aria-pressed]="vm.vegOnly"
         (click)="filter({ veg: vm.vegOnly ? null : '1' })"><span class="diet veg"></span>Veg only</button>
-      <button type="button" class="chip" [class.on]="!vm.selected" [attr.aria-pressed]="!vm.selected" (click)="filter({ category: null })">All</button>
+
+      <button type="button" class="chip" [class.on]="!vm.selected" [attr.aria-pressed]="!vm.selected"
+        (click)="filter({ category: null })">All</button>
+
       <button type="button" class="chip" *ngFor="let c of vm.categories" [class.on]="vm.selected === c.id"
         [attr.aria-pressed]="vm.selected === c.id" (click)="filter({ category: c.id })">{{ c.name }}</button>
+
     </div>
   </div>
 
-  <app-empty-state *ngIf="vm.error" icon="pi-wifi" title="Couldn't load the menu" text="Check your connection and try again.">
+  <app-empty-state *ngIf="vm.error" icon="pi-wifi" title="Couldn't load the menu"
+    text="Check your connection and try again.">
     <button pButton type="button" label="Retry" class="p-button-rounded" (click)="retry()"></button>
   </app-empty-state>
 
-  <app-empty-state *ngIf="!vm.error && !vm.groups.length" icon="pi-search" title="No dishes found" text="Try another word or clear the filters.">
+  <app-empty-state *ngIf="!vm.error && !vm.groups.length" icon="pi-search" title="No dishes found"
+    text="Try another word or clear the filters.">
     <button pButton type="button" label="Clear filters" class="p-button-rounded" (click)="clear()"></button>
   </app-empty-state>
 
   <section *ngFor="let group of vm.groups">
-    <div class="section-head"><h2>{{ group.category.name }}</h2><small>{{ group.items.length }} {{ group.items.length === 1 ? 'item' : 'items' }}</small></div>
+    <div class="section-head">
+      <h2>{{ group.category.name }}</h2><small>{{ group.items.length }} {{ group.items.length === 1 ? 'item' : 'items'
+        }}</small>
+    </div>
     <div class="items">
-      <app-food-card *ngFor="let item of group.items" [item]="item" (view)="sheet.open($event.id)" (add)="add($event)"></app-food-card>
+      <app-food-card *ngFor="let item of group.items" [item]="item" (view)="sheet.open($event.id)"
+        (add)="add($event)"></app-food-card>
     </div>
   </section>
 </ng-container>

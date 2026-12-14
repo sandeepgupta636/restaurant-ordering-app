@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component,OnDestroy  } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { BehaviorSubject, catchError, combineLatest, map, of, switchMap } from 'rxjs';
+import {
+  BehaviorSubject, catchError, combineLatest, debounceTime, filter, map, of, Subject, switchMap, takeUntil,
+} from 'rxjs';
 import { Category, MenuItem } from '../../core/models';
 import { CartService } from '../../core/services/cart.service';
 import { ItemSheetService } from '../../core/services/item-sheet.service';
@@ -20,8 +22,10 @@ interface MenuView {
   templateUrl: './menu.component.html',
   styleUrls: ['./menu.component.scss'],
 })
-export class MenuComponent {
+export class MenuComponent implements OnDestroy {
   private readonly retry$ = new BehaviorSubject<void>(undefined);
+  private readonly search$ = new Subject<string>();
+  private readonly destroy$ = new Subject<void>();
 
   // search and filters live in the URL, so back/refresh keep them
   readonly vm$ = combineLatest([
@@ -56,10 +60,26 @@ export class MenuComponent {
     private route: ActivatedRoute,
     private router: Router,
     public sheet: ItemSheetService,
-  ) {}
+  ) { 
+    this.search$
+      .pipe(
+        debounceTime(300),
+        // skip if the URL already has this term
+        filter((value) => value !== (this.route.snapshot.queryParamMap.get('q') ?? '')),
+        takeUntil(this.destroy$),
+      )
+      .subscribe((value) => this.filter({ q: value || null }));
+  }
 
   filter(queryParams: { q?: string | null; category?: string | null; veg?: string | null }): void {
     this.router.navigate([], { relativeTo: this.route, queryParams, queryParamsHandling: 'merge', replaceUrl: true });
+  }
+    onSearch(value: string): void {
+    this.search$.next(value);
+  }
+   ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   clear(): void {
