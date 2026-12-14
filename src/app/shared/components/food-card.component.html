@@ -11,8 +11,7 @@
     </p>
     <div class="foot">
       <strong>{{ item.price | money }}</strong>
-      <button type="button" class="add" (click)="customisable ? view.emit(item) : add.emit(item)"
-        [attr.aria-label]="(customisable ? 'Choose options for ' : 'Add to cart: ') + item.name">
+      <button type="button" class="add" (click)="add.emit(item)" [attr.aria-label]="'Add to cart: ' + item.name">
         <i class="pi pi-plus"></i>
       </button>
     </div>
