@@ -3,7 +3,7 @@ export const APP_CONFIG = {
   name: 'Himal Kitchen',
   tagline: 'Momo, pizza & more, made fresh',
   address: 'Jhamsikhel, Lalitpur',
-  phone: '+977 1-5500000',
+  phone: '+977 9819965775',
   hours: '10:00 AM – 10:00 PM, every day',
   currency: 'Rs.',
   taxRate: 0.13,
