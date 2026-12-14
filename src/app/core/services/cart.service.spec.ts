@@ -26,6 +26,16 @@ describe('CartService', () => {
     expect(cart.lines[1].unitPrice).toBe(650);
   });
 
+  it('signals each addition, including additions merged into an existing line', () => {
+    let additions = 0;
+    cart.added$.subscribe(() => additions++);
+
+    cart.add(item);
+    cart.add(item);
+
+    expect(additions).toBe(2);
+  });
+
   it('removes a line when its quantity reaches zero', () => {
     cart.add(item);
     cart.setQuantity(cart.lines[0].key, 0);

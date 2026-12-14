@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, map } from 'rxjs';
+import { BehaviorSubject, map, Subject } from 'rxjs';
 import { APP_CONFIG } from '../app.config';
 import { CartLine, MenuItem, Option, OrderType, Totals } from '../models';
 import { StorageService } from './storage.service';
@@ -7,10 +7,12 @@ import { StorageService } from './storage.service';
 @Injectable({ providedIn: 'root' })
 export class CartService {
   private readonly linesSubject: BehaviorSubject<CartLine[]>;
+  private readonly addedSubject = new Subject<void>();
 
   readonly lines$;
   readonly count$;
   readonly subtotal$;
+  readonly added$ = this.addedSubject.asObservable();
 
   constructor(private storage: StorageService) {
     const saved = storage.get<CartLine[]>('cart', []);
@@ -38,6 +40,7 @@ export class CartService {
 
     if (existing) {
       this.setQuantity(key, existing.quantity + quantity);
+      this.addedSubject.next();
       return;
     }
 
@@ -54,6 +57,7 @@ export class CartService {
         quantity: this.clamp(quantity),
       },
     ]);
+    this.addedSubject.next();
   }
 
   /** A quantity of zero or less removes the line. */
